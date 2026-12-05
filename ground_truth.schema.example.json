@@ -1,0 +1,13 @@
+{
+  "program": "prog_12_try_except_fallback",
+  "status": "ok",
+  "error": null,
+  "observed_imports": ["ujson"],
+  "components": [
+    {
+      "name": "ujson",
+      "version": "5.12.1",
+      "purl": "pkg:pypi/ujson@5.12.1"
+    }
+  ]
+}
