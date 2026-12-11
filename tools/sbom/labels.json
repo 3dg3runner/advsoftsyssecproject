@@ -1,0 +1,16 @@
+{"apps": {
+ "d01_static_import":       {"pattern": "static import",            "expected": ["pyyaml"], "decoys": ["tabulate", "demo-localplugin", "colorama"], "complete": true},
+ "d02_importlib_string":    {"pattern": "importlib, runtime string", "expected": ["python-dateutil"], "decoys": ["tabulate", "pyyaml"]},
+ "d03_dunder_import":       {"pattern": "__import__ with string",    "expected": ["colorama"], "decoys": ["tabulate"], "complete": true},
+ "d04_config_provider":     {"pattern": "registry-selected provider", "expected": ["requests", "urllib3", "idna", "charset-normalizer", "certifi"], "decoys": ["pyyaml", "tabulate"]},
+ "d05_env_conditional_on":  {"pattern": "env-conditional (enabled)",  "expected": ["attrs"], "decoys": ["tabulate"], "complete": true},
+ "d05_env_conditional_off": {"pattern": "env-conditional (disabled)", "expected": [], "decoys": ["attrs", "tabulate"], "complete": true},
+ "d06_lazy_thread":         {"pattern": "deferred import in thread",  "expected": ["toml"], "decoys": ["tabulate"], "complete": true},
+ "d07_entry_point_plugin":  {"pattern": "entry-point plugin (editable)", "expected": ["demo-localplugin"], "decoys": ["tabulate"], "complete": true},
+ "d08_namespace_pkg":       {"pattern": "PEP 420 namespace package",  "expected": ["jaraco-functools", "more-itertools"], "decoys": ["tabulate"], "complete": true},
+ "d09_python_subprocess":   {"pattern": "Python subprocess, explicit env", "expected": ["pyyaml"], "decoys": ["tabulate"], "complete": true},
+ "d10_multiprocessing_fork":{"pattern": "multiprocessing fork worker", "expected": ["idna"], "decoys": ["tabulate"], "complete": true},
+ "d11_isolated_child":      {"pattern": "isolated (-I) child process", "expected": ["colorama"], "decoys": ["tabulate"], "complete": true},
+ "d12_exec_string":         {"pattern": "exec of generated source",   "expected": ["certifi"], "decoys": ["tabulate"], "complete": true},
+ "d13_ctypes_native":       {"pattern": "ctypes native library",      "expected": [], "decoys": ["tabulate"], "complete": true}
+}}

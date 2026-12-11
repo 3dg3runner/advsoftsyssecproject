@@ -1,0 +1,62 @@
+[defaults]
+python = ".venv/bin/python"
+cwd = "apps"
+repeat = 2
+timeout = 120
+
+[[workload]]
+id = "d01_static_import"
+cmd = ["{python}", "d01_static_import.py"]
+
+[[workload]]
+id = "d02_importlib_string"
+cmd = ["{python}", "d02_importlib_string.py"]
+
+[[workload]]
+id = "d03_dunder_import"
+cmd = ["{python}", "d03_dunder_import.py"]
+
+[[workload]]
+id = "d04_config_provider"
+cmd = ["{python}", "d04_config_provider.py"]
+
+[[workload]]
+id = "d05_env_conditional_on"
+cmd = ["{python}", "d05_env_conditional.py"]
+env = { DEMO_FAST = "1" }
+
+[[workload]]
+id = "d05_env_conditional_off"
+cmd = ["{python}", "d05_env_conditional.py"]
+
+[[workload]]
+id = "d06_lazy_thread"
+cmd = ["{python}", "d06_lazy_thread.py"]
+
+[[workload]]
+id = "d07_entry_point_plugin"
+cmd = ["{python}", "d07_entry_point_plugin.py"]
+
+[[workload]]
+id = "d08_namespace_pkg"
+cmd = ["{python}", "d08_namespace_pkg.py"]
+
+[[workload]]
+id = "d09_python_subprocess"
+cmd = ["{python}", "d09_python_subprocess.py"]
+
+[[workload]]
+id = "d10_multiprocessing_fork"
+cmd = ["{python}", "d10_multiprocessing_fork.py"]
+
+[[workload]]
+id = "d11_isolated_child"
+cmd = ["{python}", "d11_isolated_child.py"]
+
+[[workload]]
+id = "d12_exec_string"
+cmd = ["{python}", "d12_exec_string.py"]
+
+[[workload]]
+id = "d13_ctypes_native"
+cmd = ["{python}", "d13_ctypes_native.py"]
