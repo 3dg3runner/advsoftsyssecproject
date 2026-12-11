@@ -1,36 +1,23 @@
-"""sbomtrace runtime bootstrap.
+"""Runtime bootstrap for sbomtrace.
 
-This file is placed on PYTHONPATH by ``sbomtrace run``. The interpreter's ``site``
-module imports ``sitecustomize`` automatically at startup, so every Python process
-started by the workload (including child processes that inherit the environment)
-installs the observation hooks before any workload code runs.
+Put on PYTHONPATH by `sbomtrace run`. Python automatically imports
+sitecustomize at startup, so the hooks are installed before any workload
+code runs (including in child processes).
 
-Nothing here is installed into the target environment, so the tracer never shows up
-in the environment's package inventory or in any SBOM generated from it.
+Nothing is installed into the target environment, so the tracer never
+shows up in inventories or SBOMs.
 
-Low footprint: the bootstrap uses only modules the interpreter has already loaded
-(sys, os, _thread, time, the frozen importlib) plus the built-in ``atexit``. It does
-not import json, threading, dis or importlib, so it does not hide a workload's own
-first import of those modules. Anything it does add is listed in the header as
-``harness_loaded``.
+Keeps a very small footprint — only uses modules the interpreter has
+already loaded plus atexit. Avoids importing json, threading, etc. so it
+doesn’t hide the workload’s own first imports.
 
-What is recorded (one JSON object per line, one file per process):
-  header     process metadata (pid, ppid, executable, argv, python version)
-  import     every *fresh* module import request, from two sources: the PEP 578
-             "import" audit event (import statements, __import__) and a passive
-             sys.meta_path observer (needed because importlib.import_module goes
-             through importlib._bootstrap and does not raise the audit event).
-             Each record has the calling site and the mechanism. Requests that
-             fail (optional dependency probes) are recorded too; the final
-             snapshot tells loads apart from failed attempts.
-  exec_file  code executed from a file OUTSIDE the normal import system (PEP 578
-             "exec" event), e.g. a plugin loaded with spec_from_file_location +
-             exec_module that is never registered in sys.modules
-  process    child process launches (subprocess.Popen, os.exec*, os.posix_spawn,
-             os.spawn*, os.system), flagged when the child is unlikely to be traced
-  native     native libraries opened through ctypes
-  snapshot   the final sys.modules contents with file locations, written at exit
-             (also on os._exit, which multiprocessing fork workers use)
+Records (one JSON line per event, one file per process):
+- header     process info
+- import     module import requests (audit event + meta_path observer)
+- exec_file  files run outside the normal import system
+- process    child process launches
+- native     ctypes library loads
+- snapshot   final sys.modules at exit
 """
 
 import sys
