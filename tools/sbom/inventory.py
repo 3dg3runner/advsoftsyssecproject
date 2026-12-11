@@ -1,18 +1,9 @@
 """Installed-package inventory and file index for a target environment (stdlib only).
-
 Run it WITH THE TARGET INTERPRETER, e.g.
 
     /path/to/venv/bin/python -I inventory.py --out inventory.json
 
 (``sbomtrace inventory --python /path/to/venv/bin/python`` does this for you.)
-
-The output is the "Installed" reference set (I) used in the comparison, plus the
-data the mapper needs to turn module files into distributions:
-  * every installed distribution with its PEP 503 normalized name, version,
-    declared requirements, top-level import names, and the absolute paths of
-    the files in its RECORD
-  * editable-install source roots (from direct_url.json)
-  * the interpreter's stdlib module names and directories and its site-packages
 """
 
 import argparse
