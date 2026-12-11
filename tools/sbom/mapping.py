@@ -1,22 +1,21 @@
-"""Map traced modules to installed distributions and build the Observed set (O).
+"""Map modules from a trace to the packages that actually provide them.
 
-Input:  a trace directory written by ``sbomtrace run`` (one sub-directory per
-        repetition, one JSONL file per process) and an inventory.json written
-        by ``sbomtrace inventory`` for the same environment.
-Output: observed.json, the per-workload Observed set with the evidence behind
-        every attribution.
+Takes a trace directory from `sbomtrace run` (one folder per repetition,
+JSONL files per process) and an inventory.json from the same environment.
 
-Mapping order for each module (first match wins):
-  1. record      module file is listed in a distribution's RECORD
-  2. editable    module file is under an editable install's source root
-  3. top_level   (site-packages file not in any RECORD, or no file information)
-                 top-level import name -> distribution(s)
-  4. namespace   PEP 420 namespace package: the distribution(s) owning files
-                 under its search locations
-  5. stdlib      builtin, frozen, or located in the interpreter's stdlib dirs
-  6. first_party anything else (the workload's own code)
-Run the mapper on the same machine as the trace, because file paths are
-resolved with os.path.realpath.
+Writes observed.json with the packages we saw and how we attributed each one.
+
+Mapping priority (first match wins):
+
+1. record       – file appears in a distribution’s RECORD
+2. editable     – file lives under an editable install’s source tree
+3. top_level    – fallback using the top-level import name
+4. namespace    – PEP 420 namespace packages
+5. stdlib       – built-ins, frozen modules, or standard library paths
+6. first_party  – everything else (the workload’s own code)
+
+Run this on the same machine the trace was collected on, since we resolve
+paths with realpath.
 """
 
 import json
